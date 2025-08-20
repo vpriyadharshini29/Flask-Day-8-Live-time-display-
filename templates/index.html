@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow">
+  <div class="card-body">
+    <h3>Current Time</h3>
+    <span id="clock" class="badge text-bg-primary fs-5">—</span>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const el = document.getElementById('clock');
+
+async function tick() {
+  try {
+    const res = await fetch('/api/time');
+    const data = await res.json();
+    el.textContent = data.time;
+
+    // add animation pulse effect
+    el.classList.add('pulse');
+    setTimeout(() => el.classList.remove('pulse'), 150);
+
+  } catch (err) {
+    console.error("Error fetching time:", err);
+  }
+}
+
+// run once immediately
+tick();
+// update every second
+setInterval(tick, 1000);
+</script>
+{% endblock %}
